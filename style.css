@@ -40,10 +40,6 @@ body {
   border-radius: 50%;
   overflow: hidden;
   margin: auto;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: none; /* remove background color */
 }
 
 .profile-logo img {
@@ -94,9 +90,13 @@ body {
   transition: background 0.3s, color 0.3s;
 }
 
-.sidebar ul li a:hover,
+.sidebar ul li a:hover {
+  background: #FFCBA3; /* slightly darker than #FFD8C2 */
+  color: #fff;
+}
+
 .sidebar ul li a.active-link {
-  background: #FFCBA3;
+  background: #FFD8C2; /* match main background theme */
   color: #fff;
 }
 
