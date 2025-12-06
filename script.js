@@ -53,7 +53,7 @@ window.addEventListener('scroll', () => {
     if (link.getAttribute('href').substring(1) === current) {
       link.classList.add('active-link');
       link.style.backgroundColor = sectionColors[current];
-      link.style.color = '#fff';
+      link.style.color = '#FF8F66';
     }
   });
 });
