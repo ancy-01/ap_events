@@ -6,7 +6,7 @@
 }
 
 body {
-    scroll-behavior: smooth;
+    scroll-behavior: rgba(255,255,255,0.5);
 }
 
 /* NAVBAR */
