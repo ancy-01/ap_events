@@ -17,7 +17,7 @@ body {
   top: 0;
   width: 250px;
   height: 100%;
-  background: #FFD8C2;
+  background: white;
   box-shadow: 2px 0 10px rgba(0,0,0,0.1);
   padding: 20px;
   transition: transform 0.3s ease;
@@ -37,7 +37,7 @@ body {
 .profile-logo {
   width: 60px;
   height: 60px;
-  background: whitesmoke;
+  background: #FF8F66;
   color: #fff;
   font-weight: bold;
   font-size: 20px;
