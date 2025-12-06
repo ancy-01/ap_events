@@ -105,7 +105,7 @@ body {
   cursor: pointer;
   z-index: 300;
   transition: left 0.3s;
-  color: white;
+  color: peachpuff;
 }
 
 /* DARK MODE */
