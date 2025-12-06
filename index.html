@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      display: flex;
+      min-height: 100vh;
+      background-color: #f4f4f9;
+    }
+
+    .sidebar {
+      width: 250px;
+      background: #8F504F;
+      color: white;
+      padding: 20px;
+      transition: transform 0.3s;
+      position: fixed;
+      height: 100%;
+      left: 0;
+      top: 0;
+      overflow-y: auto;
+    }
+
+    .sidebar h2 {
+      text-align: center;
+      margin-bottom: 30px;
+      color: #ecf0f1;
+      font-size: 24px;
+    }
+
+    .sidebar ul {
+      list-style: none;
+    }
+
+    .sidebar ul li {
+      margin: 20px 0;
+    }
+
+    .sidebar ul li a {
+      color: white;
+      text-decoration: none;
+      font-size: 18px;
+      display: block;
+      padding: 12px;
+      border-radius: 6px;
+      transition: background 0.3s, transform 0.2s;
+    }
+
+    .sidebar ul li a:hover {
+      background: rgba(255, 255, 255, 0.2);
+      transform: translateX(5px);
+    }
+
+    .main-content {
+      flex-grow: 1;
+      padding: 20px;
+      margin-left: 250px;
+      transition: margin-left 0.3s;
+    }
+
+    header {
+      background: #8F504F;
+      color: white;
+      padding: 4px ;
+      text-align: center;
+      font-size: 20px;
+      border-radius: 8px;
+    }
+
+    #dashboard-content {
+      margin-top: 20px;
+      padding: 20px;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      animation: fadeIn 0.5s ease-in-out;
+    }
+
+    button {
+      padding: 12px 18px;
+      background: #8F504F;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: transform 0.2s, background 0.3s;
+    }
+
+    button:hover {
+      background: #8F504F;
+      transform: scale(1.05);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+      background: white;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    th, td {
+      padding: 12px;
+      text-align: left;
+      border-bottom: 1px solid #ddd;
+    }
+
+    th {
+      background: #ecf0f1;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: bold;
+    }
+
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      transition: border 0.3s;
+    }
+
+    .form-group input:focus, .form-group select:focus {
+      border-color: #8F504F;
+    }
+
+    .search-container {
+      margin-bottom: 20px;
+      display: flex;
+      gap: 10px;
+    }
+
+    .search-container input, .search-container select {
+      flex: 1;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      transition: border 0.3s;
+    }
+
+    .search-container input:focus, .search-container select:focus {
+      border-color: #8F504F;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(-10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="sidebar">
+    <h2>Admin Dashboard</h2>
+    <ul>
+      <li><a href="#" id="manage-student">Manage Student</a></li>
+      <li><a href="#" id="manage-faculty">Manage Faculty</a></li>
+      <li><a href="#" id="attendance-report">Attendance Report</a></li>
+      <li><a href="#" id="logout">Logout</a></li>
+    </ul>
+  </div>
+
+  <div class="main-content">
+    <header>
+      <h1>Welcome, Admin</h1>
+    </header>
+    <section id="dashboard-content">
+      <p>Choose an option from the sidebar to manage the admin panel.</p>
+    </section>
+  </div>
+
+  <script>
+    document.getElementById("manage-student").addEventListener("click", function() {
+      document.getElementById("dashboard-content").innerHTML = `
+        
+        <form id="add-student-form">
+          <div class="form-group">
+            <label for="student-id">Student ID</label>
+            <input type="number" id="student-id" name="student-id" required>
+            <small id="student-id-error" class="error-message"></small>
+          </div>
+          <div class="form-group">
+            <label for="student-name">Student Name</label>
+            <input type="text" id="student-name" name="student-name" required pattern="^[A-Za-z ]+$">
+            <small id="student-name-error" class="error-message"></small>
+          </div>
+          <div class="form-group">
+            <label for="student-email">Student Email</label>
+            <input type="email" id="student-email" name="student-email" required>
+            <small id="student-email-error" class="error-message"></small>
+          </div>
+          <div class="form-group">
+            <label for="parent-phone">Parent Phone</label>
+            <input type="text" id="parent-phone" name="parent-phone" pattern="[0-9]{1required>
+            <small id="parent-phone-error" class="error-message"></small>
+                    </div>
+          </div>
+          <div class="form-group">
+            <label for="student-password">Student Password</label>
+            <input type="password" id="student-password" name="student-password" required>
+            <small id="student-password-error" class="error-message"></small>
+          </div>
+          <div class="form-group">
+            <label for="student-class">Student Class</label>
+            <input type="text" id="student-class" name="student-class" required>
+            <small id="student-class-error" class="error-message"></small>
+          </div>
+          <button type="submit">Add Student</button>
+        </form>
+       
+        <div id="student-list">
+          <h3>Student List</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Parent Phone</th>
+                <th>Class</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="students-table-body">
+              <!-- Student details will be inserted here -->
+            </tbody>
+          </table>
+        </div>
+      `;
+      // Fetch and display student details
+      fetchStudents();
+
+      // Handle form submission
+      document.getElementById("add-student-form").addEventListener("submit", function(event) {
+        event.preventDefault();
+        addStudent();
+      });
+
+      // Handle search input
+      document.getElementById("search-key").addEventListener("input", filterStudents);
+      document.getElementById("batch-select").addEventListener("change", filterStudents);
+    });
+
+    document.getElementById("manage-faculty").addEventListener("click", function() {
+      document.getElementById("dashboard-content").innerHTML = `
+       
+        <form id="add-faculty-form">
+         
+          
+           <div class="form-group">
+            <label for="faculty-id">Faculty ID</label>
+            <input type="number" id="faculty-id" name="faculty-id" required>
+            <small id="faculty-id-error" class="error-message"></small>
+          </div>
+          <div class="form-group">
+            <label for="faculty-name">Faculty Name</label>
+            <input type="text" id="faculty-name" name="faculty-name" required pattern="^[A-Za-z ]+$">
+            <small id="faculty-name-error" class="error-message"></small>
+          </div>
+          <div class="form-group">
+            <label for="faculty-email">Faculty Email</label>
+            <input type="email" id="faculty-email" name="faculty-email" required>
+            <small id="faculty-email-error" class="error-message"></small>
+          </div>
+          <div class="form-group">
+            <label for="faculty-password">Faculty Password</label>
+            <input type="password" id="faculty-password" name="faculty-password" required>
+            <small id="faculty-password-error" class="error-message"></small>
+          </div>
+          <button type="submit">Add Faculty</button>
+        </form>
+        
+        <div id="faculty-list">
+          <h3>Faculty List</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="faculty-table-body">
+              <!-- Faculty details will be inserted here -->
+            </tbody>
+          </table>
+        </div>
+      `;
+
+      // Fetch and display faculty details
+      fetchFaculty();
+
+      // Handle form submission
+      document.getElementById("add-faculty-form").addEventListener("submit", function(event) {
+        event.preventDefault();
+        addFaculty();
+      });
+    });
+
+    document.getElementById("attendance-report").addEventListener("click", function() {
+      document.getElementById("dashboard-content").innerHTML = `
+        <h2>Attendance Report</h2>
+        <div id="attendance-list">
+          <h3>Attendance Records</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>Student ID</th>
+                <th>Student Name</th>
+                <th>Date</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="attendance-table-body">
+              <!-- Attendance details will be inserted here -->
+            </tbody>
+          </table>
+        </div>
+      `;
+
+      // Fetch and display attendance details
+      fetchAttendance();
+    });
+
+    function fetchStudents() {
+      fetch("manage_students.php?action=fetch")
+        .then(response => response.json())
+        .then(data => {
+          const tbody = document.getElementById("students-table-body");
+          tbody.innerHTML = "";
+          data.forEach(student => {
+            tbody.innerHTML += `
+              <tr>
+                <td>${student.S_id}</td>
+                <td>${student.S_name}</td>
+                <td>${student.S_email}</td>
+                <td>${student.P_phone}</td>
+                <td>${student.Class}</td>
+                <td>
+                  <button onclick="editStudent('${student.S_id}')">Edit</button>
+                  <button onclick="deleteStudent('${student.S_id}')">Delete</button>
+                </td>
+              </tr>
+            `;
+          });
+        });
+    }
+
+    function fetchFaculty() {
+      fetch("manage_faculty.php?action=fetch")
+        .then(response => response.json())
+        .then(data => {
+          const tbody = document.getElementById("faculty-table-body");
+          tbody.innerHTML = "";
+          data.forEach(faculty => {
+            tbody.innerHTML += `
+              <tr>
+                <td>${faculty.F_ID}</td>
+                <td>${faculty.F_name}</td>
+                <td>${faculty.F_email}</td>
+                <td>
+                  <button onclick="editFaculty('${faculty.F_ID}')">Edit</button>
+                  <button onclick="deleteFaculty('${faculty.F_ID}')">Delete</button>
+                </td>
+              </tr>
+            `;
+          });
+        });
+    }
+
+    function fetchAttendance() {
+      fetch("manage_attendance.php?action=fetch")
+        .then(response => response.json())
+        .then(data => {
+          const tbody = document.getElementById("attendance-table-body");
+          tbody.innerHTML = "";
+          data.forEach(record => {
+            tbody.innerHTML += `
+              <tr>
+                <td>${record.student_id}</td>
+                <td>${record.student_name}</td>
+                <td>${record.date}</td>
+                <td>${record.status}</td>
+              </tr>
+            `;
+          });
+        });
+    }
+function validateForm(formId) {
+    let isValid = true;
+    const form = document.getElementById(formId);
+    const inputs = form.getElementsByTagName('input');
+    
+    for (let input of inputs) {
+        let errorSpan = document.getElementById(input.id + "Error");
+        
+        if (input.name.includes("Name")) {
+            let trimmedValue = input.value.trim();
+            let namePattern = /^[A-Za-z\s]+$/; 
+            if (!namePattern.test(trimmedValue)) {
+                errorSpan.textContent = "Only alphabets and spaces are allowed.";
+                isValid = false;
+                continue;
+            }
+        }
+
+        if (!input.validity.valid) {
+            errorSpan.textContent = input.validationMessage;
+            isValid = false;
+        } else {
+            errorSpan.textContent = "";
+        }
+    }
+    return isValid;
+}
+
+    function addStudent() {
+      const formData = new FormData(document.getElementById("add-student-form"));
+      fetch("manage_students.php?action=add", {
+        method: "POST",
+        body: formData
+      })
+      .then(response => response.text())
+      .then(data => {
+        alert(data);
+        fetchStudents();
+      });
+    }
+
+    function addFaculty() {
+      const formData = new FormData(document.getElementById("add-faculty-form"));
+      fetch("manage_faculty.php?action=add", {
+        method: "POST",
+        body: formData
+      })
+      .then(response => {
+        if (!response.ok) {
+          throw new Error(`HTTP error! status: ${response.status}`);
+        }
+        return response.text();
+      })
+      .then(data => {
+        alert(data);
+        fetchFaculty();
+      })
+      .catch(error => {
+        console.error('Error:', error);
+        alert('An error occurred while adding the faculty. Please try again.');
+      });
+    }
+
+    function editStudent(studentId) {
+      const student = prompt("Enter new details for student (format: name,email,phone,class):");
+      if (student) {
+        const details = student.split(",");
+        fetch(`manage_students.php?action=edit&id=${studentId}`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            name: details[0],
+            email: details[1],
+            phone: details[2],
+            class: details[3]
+          })
+        })
+        .then(response => response.text())
+        .then(data => {
+          alert(data);
+          fetchStudents();
+        });
+      }
+    }
+
+    function editFaculty(facultyId) {
+      const faculty = prompt("Enter new details for faculty (format: name,email,password):");
+      if (faculty) {
+        const details = faculty.split(",");
+        fetch(`manage_faculty.php?action=edit&id=${facultyId}`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            name: details[0],
+            email: details[1],
+            password: details[2]
+          })
+        })
+        .then(response => response.text())
+        .then(data => {
+          alert(data);
+          fetchFaculty();
+        });
+      }
+    }
+
+    function deleteStudent(studentId) {
+      if (confirm("Are you sure you want to delete this student?")) {
+        fetch(`manage_students.php?action=delete&id=${studentId}`)
+        .then(response => response.text())
+        .then(data => {
+          alert(data);
+          fetchStudents();
+        });
+      }
+    }
+
+    function deleteFaculty(facultyId) {
+      if (confirm("Are you sure you want to delete this faculty?")) {
+        fetch(`manage_faculty.php?action=delete&id=${facultyId}`)
+        .then(response => response.text())
+        .then(data => {
+          alert(data);
+          fetchFaculty();
+        });
+      }
+    }
+
+    function filterStudents() {
+      const searchKey = document.getElementById("search-key").value.toLowerCase();
+      const batch = document.getElementById("batch-select").value.toLowerCase();
+      const rows = document.querySelectorAll("#students-table-body tr");
+
+      rows.forEach(row => {
+        const [id, name, email, phone, studentClass] = row.children;
+        const matchesSearch = name.textContent.toLowerCase().includes(searchKey) || 
+                              email.textContent.toLowerCase().includes(searchKey) || 
+                              studentClass.textContent.toLowerCase().includes(searchKey);
+
+        const matchesBatch = !batch || studentClass.textContent.toLowerCase() === batch;
+
+        if (matchesSearch && matchesBatch) {
+          row.style.display = "";
+        } else {
+          row.style.display = "none";
+        }
+      });
+    }
+
+    document.getElementById("logout").addEventListener("click", function() {
+      window.location.href = "index.html";  // Redirect to login page
+    });
+  </script>
+</body>
+</html>
