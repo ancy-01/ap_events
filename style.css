@@ -33,17 +33,15 @@ nav ul {
     display: flex;
     list-style: none;
     flex-wrap: wrap;
-    margin-top: 10px;
-}
-
-nav ul li {
-    margin-left: 20px;
+    gap: 15px;
 }
 
 nav ul li a {
     text-decoration: none;
     color: #444;
     font-size: 16px;
+    padding: 8px 12px;
+    transition: color 0.3s;
 }
 
 nav ul li a:hover {
@@ -63,7 +61,6 @@ nav ul li a:hover {
     overflow: hidden;
 }
 
-/* Background Image Layer */
 .hero::before {
     content: "";
     position: absolute;
@@ -77,7 +74,6 @@ nav ul li a:hover {
     z-index: -1;
 }
 
-/* Transparent Glass Box */
 .hero-content {
     background: rgba(255, 255, 255, 0.3);
     padding: 25px 30px;
@@ -217,22 +213,6 @@ form button {
 }
 
 @media (max-width: 768px) {
-    nav {
-        flex-direction: column;
-        padding: 15px;
-    }
-
-    nav ul {
-        flex-direction: column;
-        margin-top: 10px;
-        width: 100%;
-        text-align: center;
-    }
-
-    nav ul li {
-        margin: 10px 0;
-    }
-
     .event-card {
         width: 100%;
     }
