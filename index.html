@@ -5,43 +5,34 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Event Management</title>
   <link rel="stylesheet" href="style.css">
-  <!-- Font Awesome for icons -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
 <body>
 
-  <!-- SIDEBAR NAVBAR -->
+  <!-- SIDEBAR -->
   <div class="sidebar" id="sidebar">
-    <!-- Profile Section -->
     <div class="profile">
       <div class="profile-logo">AP</div>
-      <h3>AP Events</h3>
-      <p>Event Manager</p>
+      <h3>AP EVENTS</h3>
+      <p>Event Management</p>
     </div>
 
-    <!-- Search Bar -->
     <div class="search-box">
       <input type="text" placeholder="Search...">
     </div>
 
-    <!-- Navigation Menu -->
     <ul>
-      <li><a href="#home" class="sidebar-link"><i class="fas fa-home"></i> Home</a></li>
-      <li><a href="#events" class="sidebar-link"><i class="fas fa-calendar-alt"></i> Events</a></li>
-      <li><a href="#about" class="sidebar-link"><i class="fas fa-info-circle"></i> About</a></li>
-      <li><a href="#contact" class="sidebar-link"><i class="fas fa-envelope"></i> Contact</a></li>
+      <li><a href="#home" class="sidebar-link active-link">Home</a></li>
+      <li><a href="#events" class="sidebar-link">Events</a></li>
+      <li><a href="#about" class="sidebar-link">About</a></li>
+      <li><a href="#contact" class="sidebar-link">Contact</a></li>
     </ul>
 
-    <!-- Theme Toggle -->
     <div class="theme-toggle">
-      <label>
-        <input type="checkbox" id="toggle-theme">
-        <span>🌙 Dark Mode</span>
-      </label>
+      <button id="themeBtn">Toggle Dark Mode</button>
     </div>
   </div>
 
-  <!-- HAMBURGER BUTTON -->
+  <!-- HAMBURGER -->
   <div class="hamburger" id="hamburger">&#9776;</div>
 
   <!-- MAIN CONTENT -->
@@ -97,7 +88,6 @@
     </section>
   </div>
 
-  <!-- LINK JS FILE -->
   <script src="script.js"></script>
 </body>
 </html>
