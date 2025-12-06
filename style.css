@@ -49,8 +49,9 @@ nav ul li a:hover {
 }
 
 /* HERO SECTION */
+/* HERO SECTION */
 .hero {
-    background: url("https://source.unsplash.com/1600x900/?event,party") no-repeat center/cover;
+    background: url("main.jpg") no-repeat center/cover;
     height: 100vh;
     display: flex;
     justify-content: center;
