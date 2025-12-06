@@ -6,13 +6,13 @@
 }
 
 body {
-    background-color:  rgba(183, 93, 93, 0.527);
+    background-color: rgba(183, 93, 93, 0.527);
 }
 
 /* NAVBAR */
 nav {
     width: 100%;
-    padding: 20px 50px;
+    padding: 15px 20px;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -21,27 +21,29 @@ nav {
     background: white;
     box-shadow: 0 2px 10px rgba(0,0,0,0.1);
     z-index: 100;
+    flex-wrap: wrap;
 }
 
-nav .logo {
-    font-size: 26px;
-    font-weight: bold;
-    color: #333;
+.logo img {
+    height: 50px;
+    width: auto;
 }
 
 nav ul {
     display: flex;
     list-style: none;
+    flex-wrap: wrap;
+    margin-top: 10px;
 }
 
 nav ul li {
-    margin-left: 25px;
+    margin-left: 20px;
 }
 
 nav ul li a {
     text-decoration: none;
     color: #444;
-    font-size: 18px;
+    font-size: 16px;
 }
 
 nav ul li a:hover {
@@ -49,8 +51,6 @@ nav ul li a:hover {
 }
 
 /* HERO SECTION */
-/* HERO SECTION */
-/* HERO SECTION WITH BLUR */
 .hero {
     position: relative;
     height: 100vh;
@@ -73,37 +73,38 @@ nav ul li a:hover {
     height: 100%;
     background: url("main.jpg") no-repeat center/cover;
     filter: blur(4px);
-    transform: scale(1.1); /* avoid blur edges */
+    transform: scale(1.1);
     z-index: -1;
 }
 
+/* Transparent Glass Box */
 .hero-content {
-    background: rgba(255, 255, 255, 0.3); /* transparent white */
-    padding: 30px 40px;
+    background: rgba(255, 255, 255, 0.3);
+    padding: 25px 30px;
     border-radius: 15px;
-    backdrop-filter: blur(5px); /* glass effect */
+    backdrop-filter: blur(5px);
     -webkit-backdrop-filter: blur(5px);
-    max-width: 600px;
+    max-width: 90%;
 }
 
 .hero-content h1 {
-    color:#FFFFFF; 
-    font-size: 55px;
-    margin-bottom: 20px;
+    color: #FFFFFF;
+    font-size: 40px;
+    margin-bottom: 15px;
 }
 
 .hero-content p {
     color: #222222;
-    font-size: 20px;
-    margin-bottom: 25px;
+    font-size: 18px;
+    margin-bottom: 20px;
 }
 
 .btn {
-    background:#FF8F66;
-    padding: 12px 25px;
+    background: #FF8F66;
+    padding: 10px 20px;
     color: white;
     border: none;
-    font-size: 18px;
+    font-size: 16px;
     cursor: pointer;
     border-radius: 5px;
 }
@@ -114,19 +115,20 @@ nav ul li a:hover {
 
 /* EVENTS */
 .events {
-    padding: 70px 50px;
+    padding: 70px 20px;
     text-align: center;
 }
 
 .section-title {
-    font-size: 32px;
-    margin-bottom: 40px;
+    font-size: 28px;
+    margin-bottom: 30px;
 }
 
 .event-container {
     display: flex;
     justify-content: space-between;
     flex-wrap: wrap;
+    gap: 20px;
 }
 
 .event-card {
@@ -137,11 +139,6 @@ nav ul li a:hover {
     padding-bottom: 20px;
     transition: 0.3s;
 }
-.logo img {
-    height: 60px;     /* change size if needed */
-    width: auto;
-}
-
 
 .event-card img {
     width: 100%;
@@ -150,40 +147,42 @@ nav ul li a:hover {
 
 .event-card h3 {
     margin: 15px;
-    font-size: 24px;
+    font-size: 22px;
 }
 
 .event-card p {
-    margin: 0 15px 20px;
+    margin: 0 15px 15px;
     color: #555;
 }
 
 .event-card:hover {
-    transform: translateY(-10px);
+    transform: translateY(-5px);
 }
 
 /* ABOUT */
 .about {
-    padding: 70px 50px;
+    padding: 70px 20px;
     text-align: center;
     background: #f5f5f5;
 }
 
 .about p {
-    width: 70%;
+    width: 90%;
+    max-width: 700px;
     margin: auto;
-    font-size: 18px;
-    line-height: 1.7;
+    font-size: 16px;
+    line-height: 1.6;
 }
 
 /* CONTACT */
 .contact {
-    padding: 70px 50px;
+    padding: 70px 20px;
     text-align: center;
 }
 
 form {
-    width: 50%;
+    width: 90%;
+    max-width: 500px;
     margin: auto;
     display: flex;
     flex-direction: column;
@@ -194,10 +193,11 @@ form input, form textarea {
     padding: 12px;
     font-size: 16px;
     border: 1px solid #ccc;
+    border-radius: 5px;
 }
 
 form textarea {
-    height: 120px;
+    height: 100px;
 }
 
 form button {
@@ -206,17 +206,66 @@ form button {
 }
 
 /* RESPONSIVE */
+@media (max-width: 1024px) {
+    .event-card {
+        width: 45%;
+    }
+
+    .hero-content h1 {
+        font-size: 35px;
+    }
+}
+
 @media (max-width: 768px) {
+    nav {
+        flex-direction: column;
+        padding: 15px;
+    }
+
+    nav ul {
+        flex-direction: column;
+        margin-top: 10px;
+        width: 100%;
+        text-align: center;
+    }
+
+    nav ul li {
+        margin: 10px 0;
+    }
+
     .event-card {
         width: 100%;
-        margin-bottom: 20px;
     }
 
-    form {
-        width: 90%;
+    .hero-content h1 {
+        font-size: 28px;
     }
 
-    .about p {
-        width: 100%;
+    .hero-content p {
+        font-size: 16px;
+    }
+
+    form input, form textarea {
+        font-size: 14px;
+    }
+
+    form button {
+        font-size: 14px;
+        padding: 10px 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-content h1 {
+        font-size: 24px;
+    }
+
+    .hero-content p {
+        font-size: 14px;
+    }
+
+    .btn {
+        font-size: 14px;
+        padding: 8px 15px;
     }
 }
