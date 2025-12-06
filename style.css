@@ -249,3 +249,8 @@ form button {
         padding: 8px 15px;
     }
 }
+/* Active Sidebar Link Highlight */
+.sidebar ul li a.active-link {
+    background-color: #ff5733;
+    border-radius: 5px;
+}
