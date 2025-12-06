@@ -331,3 +331,7 @@ form button {
     padding: 10px 15px;
   }
 }
+/* Remove fixed background color for active link */
+.sidebar ul li a.active-link {
+  color: #fff; /* text stays white */
+}

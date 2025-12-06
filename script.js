@@ -8,7 +8,17 @@ hamburger.addEventListener('click', () => {
 
 // Smooth Scroll
 const links = document.querySelectorAll('.sidebar-link');
+const sections = document.querySelectorAll('section');
 
+// Assign colors to sections
+const sectionColors = {
+  home: '#FF5733',
+  events: '#FF8F66',
+  about: '#33A1FF',
+  contact: '#8D33FF'
+};
+
+// Smooth scroll & active link
 links.forEach(link => {
   link.addEventListener('click', e => {
     e.preventDefault();
@@ -27,9 +37,7 @@ links.forEach(link => {
   });
 });
 
-// Highlight Active Section
-const sections = document.querySelectorAll('section');
-
+// Highlight active section and change sidebar link color
 window.addEventListener('scroll', () => {
   let current = '';
   sections.forEach(section => {
@@ -41,8 +49,11 @@ window.addEventListener('scroll', () => {
 
   links.forEach(link => {
     link.classList.remove('active-link');
+    link.style.backgroundColor = '';
     if (link.getAttribute('href').substring(1) === current) {
       link.classList.add('active-link');
+      link.style.backgroundColor = sectionColors[current];
+      link.style.color = '#fff';
     }
   });
 });
