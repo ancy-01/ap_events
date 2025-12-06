@@ -137,6 +137,11 @@ nav ul li a:hover {
     padding-bottom: 20px;
     transition: 0.3s;
 }
+.logo img {
+    height: 60px;     /* change size if needed */
+    width: auto;
+}
+
 
 .event-card img {
     width: 100%;
