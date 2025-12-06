@@ -48,7 +48,6 @@ body {
   object-fit: cover;
 }
 
-
 .profile h3 {
   margin-top: 10px;
   font-size: 18px;
@@ -57,17 +56,6 @@ body {
 .profile p {
   font-size: 14px;
   color: #777;
-}
-
-.search-box {
-  margin: 15px 0;
-}
-
-.search-box input {
-  width: 100%;
-  padding: 8px;
-  border-radius: 5px;
-  border: 1px solid #ccc;
 }
 
 .sidebar ul {
@@ -90,13 +78,14 @@ body {
   transition: background 0.3s, color 0.3s;
 }
 
+/* Hover & Active */
 .sidebar ul li a:hover {
-  background: #FFCBA3; /* slightly darker than #FFD8C2 */
+  background: #FFCBA3;
   color: #fff;
 }
 
 .sidebar ul li a.active-link {
-  background: #FFD8C2; /* match main background theme */
+  background: #FFD8C2;
   color: #fff;
 }
 
@@ -335,8 +324,4 @@ form button {
     font-size: 14px;
     padding: 10px 15px;
   }
-}
-/* Remove fixed background color for active link */
-.sidebar ul li a.active-link {
-  color: #fff; /* text stays white */
 }
