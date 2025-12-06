@@ -77,6 +77,14 @@ nav ul li a:hover {
     z-index: -1;
 }
 
+.hero-content {
+    background: rgba(255, 255, 255, 0.3); /* transparent white */
+    padding: 30px 40px;
+    border-radius: 15px;
+    backdrop-filter: blur(5px); /* glass effect */
+    -webkit-backdrop-filter: blur(5px);
+    max-width: 600px;
+}
 
 .hero-content h1 {
     font-size: 55px;
